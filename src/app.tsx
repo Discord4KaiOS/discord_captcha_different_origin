@@ -7,6 +7,9 @@ export function App() {
 	const [state, setState] = useState("");
 	const captchaRef = useRef<HCaptcha>(null);
 
+	const sitekey = location.hash.slice(1) || "f5561ba9-8f1e-40ca-9b5b-a0b3f719ef34";
+	const rqdata = new URLSearchParams(location.search).get("rqdata") || undefined;
+
 	const onExpire = () => {
 		setState("hCaptcha Token Expired");
 	};
@@ -26,10 +29,7 @@ export function App() {
 	return (
 		<>
 			<HCaptcha
-				// This is testing sitekey, will autopass
-				// Make sure to replace
-				// this is the site-key found in discord request
-				sitekey={location.hash.slice(1) || "f5561ba9-8f1e-40ca-9b5b-a0b3f719ef34"}
+				sitekey={sitekey}
 				size="compact"
 				onVerify={(token, ekey) => {
 					setState("verified!");
@@ -44,6 +44,8 @@ export function App() {
 				ref={captchaRef}
 				// @ts-ignore
 				host="discord.com"
+				// @ts-ignore hCaptcha Enterprise custom data, passed through to hcaptcha.render
+				rqdata={rqdata}
 			/>
 			<div>{state}</div>
 		</>
